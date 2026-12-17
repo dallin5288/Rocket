@@ -56,3 +56,6 @@ dkms.conf
 
 # finder information
 .DS_Store
+
+# build folder
+build

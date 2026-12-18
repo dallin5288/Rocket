@@ -10,7 +10,8 @@ int main (int argc, char *argv[]) {
         return -1;
     }
 
-    SDL_Window *window;     // Declare a pointer that can store the address of the SDL Widnow Object        
+    SDL_Window *window;         // Declare a pointer that can store the address of the SDL Widnow Object        
+    SDL_Renderer *renderer;
     bool done = false;
 
     // Create window object with the following settings:
@@ -25,6 +26,19 @@ int main (int argc, char *argv[]) {
     if (window == NULL) {
         // In the case that the window could not be made...
         SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Could not create window: %s\n", SDL_GetError());
+        SDL_Quit();
+        return 1;
+    }
+
+    // Create a renderer object within the window
+    renderer = SDL_CreateRenderer(window, NULL);
+
+    // Check that the renderer was successfully created
+    if (renderer == NULL) {
+        // In the case that the renderer could not be made...
+        SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Could not create renderer: %s\n", SDL_GetError());
+        SDL_DestroyWindow(window);
+        SDL_Quit();
         return 1;
     }
 
@@ -38,7 +52,19 @@ int main (int argc, char *argv[]) {
         }
 
         // Do game logic, present a frame, etc.
+
+        // Stores the colori in the renderer
+        SDL_SetRenderDrawColor(renderer, 231, 209, 255, SDL_ALPHA_OPAQUE);
+
+        // Fills the back buffer with the color
+        SDL_RenderClear(renderer);
+        
+        // Displays the completed frame
+        SDL_RenderPresent(renderer);
     }
+
+    // Destroy renderer before the window
+    SDL_DestroyRenderer(renderer);
 
     // Close and destroy the window
     SDL_DestroyWindow(window);

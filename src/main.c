@@ -10,9 +10,40 @@ int main (int argc, char *argv[]) {
         return -1;
     }
 
-    printf("They're playing basketball (uh all around the world)\n"
-        "We love that basketball (uh to the beat y'all)\n"
-        "They're playing basketball (let's go, all around the world)\n"
-        "We love that basketball (this is so so dat)");
-    return 0;  
+    SDL_Window *window;     // Declare a pointer that can store the address of the SDL Widnow Object        
+    bool done = false;
+
+    // Create window object with the following settings:
+    window = SDL_CreateWindow(
+        "Rocket",                           // window title
+        640,                                // width, in pixels
+        480,                                // height, in pixels
+        SDL_WINDOW_OPENGL                   // flags
+    );
+
+    // Check that the window was successfully created
+    if (window == NULL) {
+        // In the case that the window could not be made...
+        SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Could not create window: %s\n", SDL_GetError());
+        return 1;
+    }
+
+    while (!done) {
+        SDL_Event event;
+
+        while (SDL_PollEvent(&event)) {
+            if (event.type == SDL_EVENT_QUIT) {
+                done = true;
+            }
+        }
+
+        // Do game logic, present a frame, etc.
+    }
+
+    // Close and destroy the window
+    SDL_DestroyWindow(window);
+
+    // Clean up
+    SDL_Quit();
+    return 0;
 }

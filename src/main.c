@@ -51,6 +51,7 @@ int main (int argc, char *argv[]) {
     rectangle.w = 50;
     rectangle.h = 100;
 
+    // Pointer to keyboard state
     const bool *keyboard = SDL_GetKeyboardState(NULL);
 
     // Outer loop: Perform continuous operations.
@@ -66,6 +67,19 @@ int main (int argc, char *argv[]) {
 
         // Do game logic, present a frame, etc.
 
+        if (keyboard[SDL_SCANCODE_W]) {
+            rectangle.y = rectangle.y - 1;  // up
+        }
+        if (keyboard[SDL_SCANCODE_A]) {
+            rectangle.x = rectangle.x - 1;  // left
+        }
+        if (keyboard[SDL_SCANCODE_S]) {
+            rectangle.y = rectangle.y + 1;  // down
+        }
+        if (keyboard[SDL_SCANCODE_D]) {
+            rectangle.x = rectangle.x + 1;  // right
+        }
+
         // Stores the color in the renderer
         SDL_SetRenderDrawColor(renderer, 231, 209, 255, SDL_ALPHA_OPAQUE); // Purple
 
@@ -75,20 +89,7 @@ int main (int argc, char *argv[]) {
         // Set rectangle color
         SDL_SetRenderDrawColor(renderer, 191, 191, 191, SDL_ALPHA_OPAQUE); // Gray
 
-        if (keyboard[SDL_SCANCODE_W]) {
-            rectangle.y = rectangle.y - 1;
-        }
-        if (keyboard[SDL_SCANCODE_A]) {
-            rectangle.x = rectangle.x - 1;
-        }
-        if (keyboard[SDL_SCANCODE_S]) {
-            rectangle.y = rectangle.y + 1;
-        }
-        if (keyboard[SDL_SCANCODE_D]) {
-            rectangle.x = rectangle.x + 1;
-        }
-
-        SDL_RenderFillRect(renderer, &rectangle);                          // Fill rectangle color
+        SDL_RenderFillRect(renderer, &rectangle);   // Fill rectangle color
         
         // Displays the completed frame
         SDL_RenderPresent(renderer);

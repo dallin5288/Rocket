@@ -51,11 +51,13 @@ int main (int argc, char *argv[]) {
     rectangle.w = 50;
     rectangle.h = 100;
 
+    const bool *keyboard = SDL_GetKeyboardState(NULL);
 
-
+    // Outer loop: Perform continuous operations.
     while (!done) {
         SDL_Event event;
 
+        // Event loop: React to individual occurrences.
         while (SDL_PollEvent(&event)) {
             if (event.type == SDL_EVENT_QUIT) {
                 done = true;
@@ -72,6 +74,19 @@ int main (int argc, char *argv[]) {
         
         // Set rectangle color
         SDL_SetRenderDrawColor(renderer, 191, 191, 191, SDL_ALPHA_OPAQUE); // Gray
+
+        if (keyboard[SDL_SCANCODE_W]) {
+            rectangle.y = rectangle.y - 1;
+        }
+        if (keyboard[SDL_SCANCODE_A]) {
+            rectangle.x = rectangle.x - 1;
+        }
+        if (keyboard[SDL_SCANCODE_S]) {
+            rectangle.y = rectangle.y + 1;
+        }
+        if (keyboard[SDL_SCANCODE_D]) {
+            rectangle.x = rectangle.x + 1;
+        }
 
         SDL_RenderFillRect(renderer, &rectangle);                          // Fill rectangle color
         

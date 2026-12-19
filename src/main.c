@@ -7,6 +7,7 @@ int main (int argc, char *argv[]) {
     // Check SDL initialization
     if (!SDL_Init(SDL_INIT_VIDEO)) {
         printf("video intialization error: %s", SDL_GetError());
+        SDL_Quit();
         return -1;
     }
 
@@ -42,6 +43,16 @@ int main (int argc, char *argv[]) {
         return 1;
     }
 
+    // Initialize Rectangle
+    SDL_FRect rectangle;
+
+    rectangle.x = 295;
+    rectangle.y = 190;
+    rectangle.w = 50;
+    rectangle.h = 100;
+
+
+
     while (!done) {
         SDL_Event event;
 
@@ -53,11 +64,16 @@ int main (int argc, char *argv[]) {
 
         // Do game logic, present a frame, etc.
 
-        // Stores the colori in the renderer
-        SDL_SetRenderDrawColor(renderer, 231, 209, 255, SDL_ALPHA_OPAQUE);
+        // Stores the color in the renderer
+        SDL_SetRenderDrawColor(renderer, 231, 209, 255, SDL_ALPHA_OPAQUE); // Purple
 
         // Fills the back buffer with the color
         SDL_RenderClear(renderer);
+        
+        // Set rectangle color
+        SDL_SetRenderDrawColor(renderer, 191, 191, 191, SDL_ALPHA_OPAQUE); // Gray
+
+        SDL_RenderFillRect(renderer, &rectangle);                          // Fill rectangle color
         
         // Displays the completed frame
         SDL_RenderPresent(renderer);
